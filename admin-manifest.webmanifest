@@ -1,0 +1,19 @@
+{
+  "id": "./admin.html",
+  "name": "Starling Agendamentos — Profissional",
+  "short_name": "Starling Admin",
+  "description": "Painel profissional de gestão de agendamentos.",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f1",
+  "theme_color": "#735a46",
+  "icons": [
+    {
+      "src": "assets/starling.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

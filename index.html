@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Agendamento online simples e elegante.">
+  <title>Starling Agendamentos</title>
+  <link rel="icon" href="assets/starling.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="booking.js" defer></script>
+</head>
+
+<body class="public-body">
+  <header class="topbar public-topbar">
+    <a class="brand-lockup" href="index.html" aria-label="Página inicial"><span class="brand-mark"><svg
+          viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="7" y="9" width="25" height="25" rx="7" />
+          <path d="M13 5v8M26 5v8M7 16h25" />
+          <circle cx="25" cy="26" r="8" />
+          <path d="M25 22v4l3 2" />
+        </svg></span><span class="brand-copy"><strong data-brand-name>Starling Agendamentos</strong><small
+          data-brand-tagline>Seu tempo, bem cuidado.</small></span></a>
+    <nav class="topbar-actions"><a class="nav-link" href="#consultar">Consultar reserva</a><button
+        class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"
+        title="Alternar tema"><span class="theme-glyph" aria-hidden="true">☾</span></button></nav>
+  </header>
+  <main class="public-shell">
+    <section class="hero-block">
+      <div class="hero-copy"><span class="eyebrow">RESERVAS ONLINE</span>
+        <h1>Seu próximo horário,<br><em>sem complicação.</em></h1>
+        <p>Escolha o serviço, encontre o melhor horário e confirme em poucos passos.</p>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span class="stamp-ring"></span><span
+          class="stamp-clock">◷</span><small>AGENDE<br>NO SEU TEMPO</small></div>
+    </section>
+    <section class="booking-layout" id="agendar">
+      <div class="booking-card">
+        <div class="card-heading">
+          <div><span class="eyebrow">AGENDAMENTO</span>
+            <h2>Vamos marcar?</h2>
+          </div><span class="required-note">* obrigatório</span>
+        </div>
+        <ol class="stepper" id="stepper">
+          <li class="active"><span>1</span><small>Serviço</small></li>
+          <li><span>2</span><small>Data e hora</small></li>
+          <li><span>3</span><small>Seus dados</small></li>
+          <li><span>4</span><small>Confirmação</small></li>
+        </ol>
+        <section class="wizard-step active" id="step-service">
+          <div class="section-title">
+            <h3>Escolha seu serviço</h3>
+            <p>Selecione uma opção para continuar.</p>
+          </div>
+          <div class="service-grid" id="service-grid"></div>
+          <div class="step-actions end"><button class="button primary" id="to-date" disabled>Continuar
+              <span>→</span></button></div>
+        </section>
+        <section class="wizard-step" id="step-date">
+          <div class="section-title">
+            <h3>Escolha a data e o horário</h3>
+            <p>O calendário mostra os próximos 60 dias disponíveis.</p>
+          </div>
+          <div class="date-time-grid">
+            <div class="date-panel"><label for="booking-date">Data do atendimento</label><input type="date"
+                id="booking-date">
+              <p class="field-hint" id="date-hint">Selecione uma data disponível.</p>
+            </div>
+            <div class="time-panel">
+              <div class="time-heading"><label>Horários disponíveis</label><span id="time-date-label">—</span></div>
+              <div class="time-grid" id="time-grid">
+                <p class="empty-hint">Escolha uma data para ver os horários.</p>
+              </div>
+            </div>
+          </div>
+          <div class="step-actions"><button class="button secondary" id="back-service">Voltar</button><button
+              class="button primary" id="to-details" disabled>Continuar <span>→</span></button></div>
+        </section>
+        <section class="wizard-step" id="step-details">
+          <div class="section-title">
+            <h3>Seus dados</h3>
+            <p>Precisamos dessas informações para reservar seu horário.</p>
+          </div>
+          <div class="selected-summary" id="selected-summary"></div>
+          <form id="client-form" class="form-grid" novalidate><label class="field full">Nome completo *<input
+                id="client-name" name="name" autocomplete="name" required maxlength="90"
+                placeholder="Como podemos chamar você?"></label><label class="field">WhatsApp *<input id="client-phone"
+                name="phone" type="tel" autocomplete="tel" required maxlength="20"
+                placeholder="(11) 99999-9999"></label><label class="field">E-mail<input id="client-email" name="email"
+                type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"></label><label
+              class="field full">Observações <span class="optional-label">opcional</span><textarea id="client-notes"
+                name="notes" rows="3" maxlength="500"
+                placeholder="Alguma informação importante para o atendimento?"></textarea></label>
+            <div class="form-error full" id="client-error" role="alert"></div>
+            <div class="step-actions full"><button type="button" class="button secondary"
+                id="back-date">Voltar</button><button type="submit" class="button primary">Revisar agendamento
+                <span>→</span></button></div>
+          </form>
+        </section>
+        <section class="wizard-step" id="step-review">
+          <div class="section-title">
+            <h3>Confira sua reserva</h3>
+            <p>Revise os dados antes de finalizar.</p>
+          </div>
+          <div class="review-paper" id="review-paper"></div>
+          <div class="step-actions"><button class="button secondary" id="back-details">Editar dados</button><button
+              class="button primary" id="confirm-booking">Finalizar agendamento</button></div>
+        </section>
+        <section class="wizard-step" id="step-success">
+          <div class="success-mark">✓</div>
+          <div class="section-title centered"><span class="eyebrow">RESERVA REGISTRADA</span>
+            <h3>Está marcado!</h3>
+            <p>Guarde o código abaixo para consultar seu agendamento.</p>
+          </div>
+          <div class="receipt" id="booking-receipt"></div>
+          <div class="step-actions centered-actions"><button class="button primary" id="print-receipt">Imprimir
+              comprovante</button><button class="button secondary" id="new-booking">Novo agendamento</button></div>
+        </section>
+      </div>
+      <aside class="booking-summary">
+        <div class="summary-top"><span class="summary-icon">◷</span><span class="eyebrow">RESUMO</span>
+          <h3>Sua reserva</h3>
+          <p>Os detalhes da sua escolha aparecem aqui.</p>
+        </div>
+        <div class="summary-lines">
+          <div><small>Serviço</small><strong id="sum-service">Aguardando escolha</strong></div>
+          <div><small>Data</small><strong id="sum-date">—</strong></div>
+          <div><small>Horário</small><strong id="sum-time">—</strong></div>
+          <div><small>Duração</small><strong id="sum-duration">—</strong></div>
+        </div>
+        <div class="summary-total"><small>Valor</small><strong id="sum-price">R$ 0,00</strong></div>
+        <div class="summary-foot"><span>✦</span>
+          <p>Agendamento simples, direto e organizado.</p>
+        </div>
+      </aside>
+    </section>
+    <section class="lookup-section" id="consultar">
+      <div class="lookup-intro"><span class="eyebrow">JÁ TEM UMA RESERVA?</span>
+        <h2>Consulte seu agendamento.</h2>
+        <p>Informe seu código de reserva e o WhatsApp cadastrado.</p>
+      </div>
+      <form id="lookup-form" class="lookup-form"><label class="field">Código da reserva<input id="lookup-id" required
+            placeholder="ST-20261212-ABC123" autocapitalize="characters"></label><label class="field">WhatsApp
+          cadastrado<input id="lookup-phone" required type="tel" placeholder="(11) 99999-9999"></label><button
+          class="button primary" type="submit">Consultar reserva</button></form>
+      <div id="lookup-result" class="lookup-result" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand-lockup footer-lockup" href="index.html"><span class="brand-mark"><svg
+          viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="7" y="9" width="25" height="25" rx="7" />
+          <path d="M13 5v8M26 5v8M7 16h25" />
+          <circle cx="25" cy="26" r="8" />
+          <path d="M25 22v4l3 2" />
+        </svg></span><span class="brand-copy"><strong data-brand-name>Starling Agendamentos</strong><small
+          data-brand-tagline>Seu tempo, bem cuidado.</small></span></a><span>Feito para cuidar melhor do seu
+      tempo.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
