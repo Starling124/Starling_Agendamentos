@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f1"><meta name="description" content="Consulte seus agendamentos Starling.">
+  <title>Consultar agendamento — Starling</title><link rel="icon" href="assets/starling.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><script src="core.js" defer></script><script src="consulta.js" defer></script><script src="navigation.js" defer></script>
+</head>
+<body class="public-body">
+  <header class="topbar public-topbar">
+    <a class="brand-lockup" href="index.html" aria-label="Starling — início"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="25" height="25" rx="7"/><path d="M13 5v8M26 5v8M7 16h25"/><circle cx="25" cy="26" r="8"/><path d="M25 22v4l3 2"/></svg></span><span class="brand-copy"><strong data-brand-name>Starling Agendamentos</strong><small data-brand-tagline>Seu tempo, bem cuidado.</small></span></a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="public-navigation" aria-label="Abrir menu">☰</button>
+    <nav class="topbar-actions" id="public-navigation"><a class="nav-link" href="index.html">Agendar</a><a class="nav-link" href="consultar.html" aria-current="page">Consultar agendamento</a><a class="nav-link" href="admin.html">Painel profissional</a><a class="nav-link" href="privacidade.html">Privacidade</a></nav>
+  </header>
+  <main class="public-shell lookup-page-shell"><section class="lookup-section lookup-page-card">
+    <div class="lookup-intro"><span class="eyebrow">ÁREA DO CLIENTE</span><h1>Consulte seu agendamento</h1><p>Informe seu nome completo e o WhatsApp utilizado na reserva para localizar seus horários.</p></div>
+    <form id="lookup-form" class="lookup-form" novalidate>
+      <label class="field">Nome completo<input id="lookup-name" name="name" required maxlength="90" autocomplete="name" placeholder="Seu nome e sobrenome"></label>
+      <label class="field">WhatsApp<input id="lookup-phone" name="phone" required type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(99) 99999-9999"></label>
+      <button class="button primary" type="submit">Pesquisar agendamentos</button>
+    </form><div id="lookup-result" class="lookup-result" aria-live="polite"></div>
+  </section></main>
+  <footer class="site-footer"><a href="privacidade.html">Privacidade e LGPD</a><span>Seus dados são utilizados para localizar suas reservas.</span></footer>
+</body></html>
